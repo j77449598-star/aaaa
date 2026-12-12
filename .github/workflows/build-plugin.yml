@@ -1,0 +1,27 @@
+name: Build Among Us BepInEx IL2CPP plugin
+
+on:
+  push:
+    paths:
+      - 'plugin/**'
+      - '.github/workflows/build-plugin.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Build plugin DLL
+        run: dotnet build plugin/ModsMenuPlugin.csproj --configuration Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ModsMenuPlugin-BepInEx-IL2CPP
+          path: plugin/bin/Release/net6.0/ModsMenuPlugin.dll
+          if-no-files-found: error
